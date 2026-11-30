@@ -167,19 +167,31 @@ const assets = [
   },
 ]
 
-const revision = JSON.parse(fs.readFileSync('docs/qissa/illustrations/series30/ART_QUEUE_2026-11-14.json', 'utf8')).visual_replacement_2026_11_25
+const queue = JSON.parse(fs.readFileSync('docs/qissa/illustrations/series30/ART_QUEUE_2026-11-14.json', 'utf8'))
+const revision = queue.visual_replacement_2026_11_25
 const active = revision.assets.filter(a => a.disposition === 'draft_runtime_replacement')
 assert.equal(active.length, 5)
 assert.equal(revision.assets.length, 5)
-const replacements = new Map(active.map(a => [a.previous_public_url.slice(base.length), a]))
-assert.equal(assets.filter(a => replacements.has(a.name)).length, 5)
+const batch2 = queue.visual_replacement_2026_11_30.assets
+assert.equal(batch2.length, 6)
+const nextSeries30 = batch2.filter(a => a.scope === 'series30')
+const legacy = batch2.filter(a => a.scope === 'legacy_tier_a')
+assert.equal(nextSeries30.length, 5)
+assert.equal(legacy.length, 1)
+assert.equal(legacy[0].slot_id, 'S2-ST3-TIERA-NICHE')
+const replacements = new Map([...active, ...nextSeries30].map(a => [a.previous_public_url.slice(base.length), a]))
+assert.equal(replacements.size, 10)
+assert.equal(assets.filter(a => replacements.has(a.name)).length, 10)
 const runtimeAssets = assets.map(a => {
   const replacement = replacements.get(a.name)
   return replacement ? { name: replacement.public_url.slice(base.length), size: replacement.webp_bytes, sha256: replacement.webp_sha256 } : a
 })
 assert.equal(runtimeAssets.length, 48)
 assert.equal(new Set(runtimeAssets.map(a => a.name)).size, 48)
-for (const asset of runtimeAssets) {
+const verifiedAssets = [...runtimeAssets, ...legacy.map(a => ({ name: a.public_url.slice(base.length), size: a.webp_bytes, sha256: a.webp_sha256 }))]
+assert.equal(verifiedAssets.length, 49)
+assert.equal(new Set(verifiedAssets.map(a => a.name)).size, 49)
+for (const asset of verifiedAssets) {
   const response = await fetch(base + asset.name, {
     cache: 'no-store',
     signal: AbortSignal.timeout(30000),
@@ -197,4 +209,4 @@ for (const asset of runtimeAssets) {
   assert.equal(sha256, asset.sha256, `Remote WebP differs from approved master derivative: ${asset.name}`)
   console.log(`[series30-art-remote] OK ${asset.name} (${bytes.length} bytes, SHA256=${sha256})`)
 }
-console.log('[series30-art-remote] PASS 48/48 runtime assets (5 updated): remote GET, MIME, signature, byte lengths and SHA256')
+console.log('[series30-art-remote] PASS 48/48 series30 runtime assets (10 updated) + 1 legacy niche: remote GET, MIME, signature, byte lengths and SHA256')

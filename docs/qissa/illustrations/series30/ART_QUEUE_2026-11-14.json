@@ -2363,5 +2363,131 @@
       101,
       152
     ]
+  },
+  "visual_replacement_2026_11_30": {
+    "status": "draft_runtime_replacements_storage_metadata_confirmed_remote_ci_pending",
+    "baseline_head": "f34d2208e4ec275108bebcc9aa2758ec5485c584",
+    "owner_acceptance": "https://github.com/jteshaboev1984-ops/qissa_app/issues/318#issuecomment-7269735715",
+    "scope": "Five replacements within original 48 and one existing legacy Tier A niche. No anchor, text, asset/slot/part/choice ID, original Storage object or release change. Historical Tier A inventory remains a snapshot of the original derivatives; the niche override is a separately versioned 1672x941 owner-approved WebP.",
+    "art_caveats": [
+      "S2-ST3-TIERA-NICHE: stairs descent not fully visible; owner accepted final composition; revoked v1 excluded.",
+      "S2E3-A02: central belt motif appears floral/star rather than horse; exact owner-accepted style revision retained; unsolicited later generation excluded."
+    ],
+    "assets": [
+      {
+        "candidate_id": "S2E1-A01",
+        "asset_id": "seven_roads_s2e1_danyar_old_belt_dialogue_01_APPROVED",
+        "slot_id": "SERIES30-S2E1-A01",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "story_text",
+        "after_text": {
+          "ru": "— Иначе пояс мне пришлось бы украсть.",
+          "uz": "— Bo‘lmasa bu kamarni o‘g‘irlashimga to‘g‘ri kelardi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e1_danyar_old_belt_dialogue_01_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E1-A01_owner_accepted_v3.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E1-A01_owner_accepted_v3.webp",
+        "webp_bytes": 425232,
+        "webp_sha256": "10a6ffa62ab29bfe5fef30d15ad6526d2c65e3a9c447ae8804f7351d971d602a",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E1-A02",
+        "asset_id": "seven_roads_s2e1_startled_birds_02_APPROVED",
+        "slot_id": "SERIES30-S2E1-A02",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "story_text",
+        "after_text": {
+          "ru": "Птицы, которые только что шумели над травой, вдруг разлетелись.",
+          "uz": "Hozirgina o‘tlar ustida shovqin solib yurgan qushlar birdan uchib ketdi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e1_startled_birds_02_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E1-A02_review_v1.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E1-A02_review_v1.webp",
+        "webp_bytes": 412354,
+        "webp_sha256": "4043269c293a2fdcebe0f52950cec7d151495495e9b5e7db723e0331e3742c86",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E2-A01",
+        "asset_id": "seven_roads_s2e2_missing_dark_horse_01_APPROVED",
+        "slot_id": "SERIES30-S2E2-A01",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "story_text",
+        "after_text": {
+          "ru": "Тёмного коня нигде не было.",
+          "uz": "Qoramtir ot ko‘rinmasdi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e2_missing_dark_horse_01_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E2-A01_review_v1.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E2-A01_review_v1.webp",
+        "webp_bytes": 366112,
+        "webp_sha256": "9ae7b0b2e5faf48c297d87e88b3631a67eb3de5d64510cbcb04145706a49806e",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E2-A02",
+        "asset_id": "seven_roads_s2e2_east_gate_messenger_02_APPROVED",
+        "slot_id": "SERIES30-S2E2-A02",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "story_text",
+        "after_text": {
+          "ru": "Когда он добрался до восточных ворот, начальник караула выслушал его и сразу отправил двух городских стражников дальше: одного — к внешнему караванному двору, второго — к старым скотным воротам.",
+          "uz": "U sharqiy darvozaga yetib borgach, qorovul boshlig‘i gapini eshitdi va darrov ikki shahar qo‘riqchisini oldinga yubordi: birini tashqi karvon hovlisiga, ikkinchisini eski chorva darvozasiga."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e2_east_gate_messenger_02_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E2-A02_owner_accepted_v1.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E2-A02_owner_accepted_v1.webp",
+        "webp_bytes": 440194,
+        "webp_sha256": "de0debd854b1170611a8b999a9fc4a31f47004a0245d0d3cf63f4691068e602c",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E3-A02",
+        "asset_id": "seven_roads_s2e3_driver_danyar_after_attack_02_APPROVED",
+        "slot_id": "SERIES30-S2E3-A02",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "story_text",
+        "after_text": {
+          "ru": "— Пока не знаю. Но я ещё подумаю.",
+          "uz": "— Hozircha bilmayman. Lekin yana o‘ylab ko‘raman."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e3_driver_danyar_after_attack_02_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E3-A02_owner_accepted_v2.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E3-A02_owner_accepted_v2.webp",
+        "webp_bytes": 387350,
+        "webp_sha256": "6ce5b0131ec893b388746264c96c0c9deaa89b8f26e2f88d70f1cbc5a13f5a6e",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2-ST3-TIERA-NICHE",
+        "asset_id": "seven_roads_s2_story3_two_towers_niche_discovery_01_APPROVED",
+        "slot_id": "S2-ST3-TIERA-NICHE",
+        "scope": "legacy_tier_a",
+        "story_package": "season2Story3TwoTowers",
+        "phase": "story_text",
+        "after_text": {
+          "ru": "Под одной из них в стену была встроена деревянная дверца размером чуть больше ладони.",
+          "uz": "Ulardan birining ostida devorga kaftdan sal kattaroq yog‘och eshikcha o‘rnatilgan edi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v1/seven_roads_s2_story3_two_towers_niche_discovery_01_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2-ST3-TIERA-NICHE_owner_accepted_v2.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2-ST3-TIERA-NICHE_owner_accepted_v2.webp",
+        "webp_bytes": 355088,
+        "webp_sha256": "1b1eea9700d2ed2d943304d1a52185fc663af6924a35fcfe30472b105c35226f",
+        "width": 1672,
+        "height": 941
+      }
+    ]
   }
 }

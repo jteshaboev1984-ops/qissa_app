@@ -20,7 +20,7 @@ const productionAssets: AuthoredStoryAssetRegistry = {
   'seven_roads_s4e2_ordan_east_gate_arrival_05_APPROVED':
     'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s4e2_ordan_east_gate_arrival_05_APPROVED.webp',
   'seven_roads_s2e2_east_gate_messenger_02_APPROVED':
-    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e2_east_gate_messenger_02_APPROVED.webp',
+    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E2-A02_owner_accepted_v1.webp',
   'seven_roads_s2e4_rescued_rider_reports_to_leader_03_APPROVED':
     'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e4_rescued_rider_reports_to_leader_03_APPROVED.webp',
   'seven_roads_s2e4_ordan_informant_bay_horse_arrival_04_APPROVED':
@@ -111,7 +111,6 @@ const story2ProductionAssets: AuthoredStoryAssetRegistry = story2AssetsEnabled
 const season2TierAAssetIds = [
   'seven_roads_s2_story1_danyar_pursuit_01_APPROVED',
   'seven_roads_s2_story1_royal_silver_attack_01_APPROVED',
-  'seven_roads_s2_story3_two_towers_niche_discovery_01_APPROVED',
   'seven_roads_s2_story4_false_aras_notice_01_APPROVED',
   'seven_roads_s2_story5_real_reinforcement_departure_01_APPROVED',
   'seven_roads_s2_story5_red_hill_recon_01_APPROVED',
@@ -150,6 +149,9 @@ const season2TierAProductionAssets: AuthoredStoryAssetRegistry =
       assetId,
       `https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/${assetId}.webp`,
     ]),
+    // Owner-accepted versioned niche replacement; original Tier A inventory remains historical.
+    ['seven_roads_s2_story3_two_towers_niche_discovery_01_APPROVED',
+      'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2-ST3-TIERA-NICHE_owner_accepted_v2.webp'],
     // The user-uploaded Nadir WebP retains its immutable DRAFT_v2 filename,
     // but its verified content is owner-approved and resolved by the logical approved ID.
     ['seven_roads_s2_story4_nadir_contact_01_APPROVED',
@@ -204,15 +206,15 @@ const series30ApprovedSceneAssets: AuthoredStoryAssetRegistry = {
   'seven_roads_s2e4_missing_kamran_oak_01_APPROVED':
     'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e4_missing_kamran_oak_01_APPROVED.webp',
   'seven_roads_s2e2_missing_dark_horse_01_APPROVED':
-    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e2_missing_dark_horse_01_APPROVED.webp',
+    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E2-A01_review_v1.webp',
   'seven_roads_s2e1_danyar_old_belt_dialogue_01_APPROVED':
-    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e1_danyar_old_belt_dialogue_01_APPROVED.webp',
+    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E1-A01_owner_accepted_v3.webp',
   'seven_roads_s2e1_startled_birds_02_APPROVED':
-    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e1_startled_birds_02_APPROVED.webp',
+    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E1-A02_review_v1.webp',
   'seven_roads_s2e3_farid_gate_arrest_01_APPROVED':
     'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e3_farid_gate_arrest_01_APPROVED.webp',
   'seven_roads_s2e3_driver_danyar_after_attack_02_APPROVED':
-    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e3_driver_danyar_after_attack_02_APPROVED.webp',
+    'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E3-A02_owner_accepted_v2.webp',
   'seven_roads_s2e3_farid_capital_trial_glance_03_APPROVED':
     'https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e3_farid_capital_trial_glance_03_APPROVED.webp',
   'seven_roads_s4e2_farid_rider_belts_glance_03_APPROVED':

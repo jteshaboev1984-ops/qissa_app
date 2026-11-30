@@ -5,8 +5,8 @@ import ts from 'typescript'
 
 // Check the actual TypeScript runtime overlay and the real reader split adapter.
 // The authored literary packages and historical RU blob hashes stay immutable.
-const transpileExports = (file, globals = {}) => {
-  const source = fs.readFileSync(file, 'utf8')
+const transpileExports = (file, globals = {}, transform = (source) => source) => {
+  const source = transform(fs.readFileSync(file, 'utf8'))
   const compiled = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -872,6 +872,41 @@ for (const asset of revision.assets) {
     for (const lang of ['ru', 'uz']) assert.equal(slot.after_text[lang], asset.anchor_change.approved_after_text[lang])
   }
 }
+// Second accepted batch: verify real resolver and both unchanged language anchors.
+const batch2 = queue.visual_replacement_2026_11_30.assets
+assert.equal(batch2.length, 6)
+assert.equal(batch2.filter(a => a.scope === 'series30').length, 5)
+assert.equal(batch2.filter(a => a.scope === 'legacy_tier_a').length, 1)
+assert.equal(new Set(batch2.map(a => a.asset_id)).size, 6)
+const { resolveAuthoredStoryAssetUrl } = transpileExports(
+  'src/data/authoredStoryAssets.ts', {},
+  source => source.replace("import.meta.env.VITE_QISSA_STORY2_RUNTIME_ASSETS_READY === 'true'", 'false'),
+)
+for (const asset of [...revision.assets, ...batch2]) {
+  assert.equal(resolveAuthoredStoryAssetUrl(asset.asset_id), asset.public_url, 'actual resolver: ' + asset.slot_id)
+}
+for (const asset of batch2) {
+  assert.equal(asset.phase, 'story_text')
+  assert.ok(/^[a-f0-9]{64}$/.test(asset.webp_sha256))
+  assert.equal(asset.width, 1672)
+  assert.equal(asset.height, 941)
+  assert.ok(!assetsSource.includes(asset.previous_public_url), 'superseded URL: ' + asset.slot_id)
+  const file = 'src/data/authored/staging/' + asset.story_package
+  const ru = read(file + '.ru.json'), uz = read(file + '.uz.json')
+  for (const language of ['ru', 'uz']) {
+    const input = language === 'ru' ? ru : localize(ru, uz)
+    const applied = withSeries30ApprovedSceneSlots(input)
+    const matches = applied.parts.flatMap(part => part.image_slots.filter(slot => slot.slot_id === asset.slot_id).map(slot => ({part, slot})))
+    assert.equal(matches.length, 1, language + ': ' + asset.slot_id)
+    const {part, slot} = matches[0]
+    assert.equal(slot.asset_id, asset.asset_id)
+    assert.equal(slot.phase, asset.phase)
+    assert.equal(slot.after_text, asset.after_text[language])
+    assert.equal(pars(part.story_text).filter(p => p === slot.after_text).length, 1)
+  }
+}
+console.log('[series30-art] PASS: 6 replacement URLs resolved; 12 unchanged RU/UZ anchors including legacy niche')
+
 assert.equal(verifiedAnchors, 96)
 console.log('[series30-art] PASS: 48 hosted, owner-approved assets, 96 unique RU/UZ anchors')
 console.log('[series30-art] Correct reader episodes (S2E1 x2 / S2E2 x2 / S2E3 x3 / S2E4 x4 / S3E3 x2 / S3E4 x1 / S3E5 x2 / S3E6 x1 / S3E7 x1 / S3E9 x2 / S3E10 x2 / S3E11 x2 / S4E1 x2 / S4E2 x5 / S4E3 x1 / S4E4 x4 / S4E5 x2 / S4E6 x2 / S4E8 x3 / S4E9 x2 / S4E10 x3), no prose/choice/ID drift')
