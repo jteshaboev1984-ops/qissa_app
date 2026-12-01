@@ -5,8 +5,8 @@ import ts from 'typescript'
 
 // Check the actual TypeScript runtime overlay and the real reader split adapter.
 // The authored literary packages and historical RU blob hashes stay immutable.
-const transpileExports = (file, globals = {}) => {
-  const source = fs.readFileSync(file, 'utf8')
+const transpileExports = (file, globals = {}, transform = (source) => source) => {
+  const source = transform(fs.readFileSync(file, 'utf8'))
   const compiled = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -550,6 +550,20 @@ for (const fixture of fixtures) {
       const fork = s4e6.indexOf('seven_roads_s2_story5_two_roads_blank_signpost_01_APPROVED')
       const realHelp = s4e6.indexOf('seven_roads_s2_story5_real_reinforcement_departure_01_APPROVED')
       const disguise = s4e6.indexOf('seven_roads_s4e6_scarred_man_guard_disguise_02_APPROVED')
+      const disguisePart = story.parts.find(p => p.image_slots.some(s => s.slot_id === 'SERIES30-S4E6-A02'))
+      assert.ok(disguisePart, language + ': disguise slot missing')
+      const disguiseSlot = disguisePart.image_slots.find(s => s.slot_id === 'SERIES30-S4E6-A02')
+      const scarReveal = language === 'ru' ? 'Когда поднял голову, на свету стал заметен тонкий белый шрам от левой брови к виску.' : 'Boshini ko‘targanda chap qoshidan chakkasigacha ketgan ingichka oq chandiq yorug‘likda ko‘rindi.'
+      const arrival = language === 'ru' ? 'С холма спустился ещё один всадник.' : 'Tepalikdan yana bir chavandoz tushib keldi.'
+      const saddling = language === 'ru' ? 'Рядом ещё несколько человек уже седлали лошадей.' : 'Yonida yana bir necha odam otlarni egarlayotgan edi.'
+      const afterChoice = pars(disguisePart.post_choice_text)
+      assert.equal(disguiseSlot.kind, 'shared')
+      assert.equal(disguiseSlot.phase, 'post_choice_text')
+      assert.equal(disguiseSlot.after_text, arrival, language + ': art must follow messenger arrival')
+      assert.equal(afterChoice.filter(p => p === arrival).length, 1)
+      assert.equal(afterChoice.indexOf(arrival), afterChoice.indexOf(scarReveal) + 2)
+      assert.equal(afterChoice[afterChoice.indexOf(arrival) - 1], saddling)
+      assert.ok(afterChoice[afterChoice.indexOf(arrival) + 1].startsWith(language === 'ru' ? '— Рахим из Араса' : '— Araslik Rahim'), language + ': art must precede report')
       assert.ok(disguise > realHelp, language + ': S4E6 disguise must follow real reinforcement departure')
       assert.ok(northRidge >= 0 && fork > northRidge && realHelp > fork,
         language + ': S4E6 gallery must show northern ridge → existing fork → real reinforcement')
@@ -841,6 +855,88 @@ for (const scene of series30ApprovedScenes) {
 
 assert.ok(assetsSource.includes('seven_roads_s4e2_bay_horse_roadside_escape_01_APPROVED_v2.webp'),
   'superseded horse WebP must never be selected instead of corrected v2')
+// Five replacement URLs; only S4E6-A02 has an explicitly owner-approved later anchor.
+const revision = queue.visual_replacement_2026_11_25
+assert.equal(revision.assets.length, 5)
+assert.equal(revision.assets.filter(a => a.disposition === 'draft_runtime_replacement').length, 5)
+assert.equal(revision.assets.filter(a => a.anchor_change).length, 1)
+for (const asset of revision.assets) {
+  const slot = series30ApprovedScenes.find(s => s.slot_id === asset.slot_id)
+  assert.equal(slot?.asset_id, asset.asset_id)
+  assert.ok(assetsSource.includes("'" + asset.asset_id + "':\n    '" + asset.public_url + "'"), 'Incorrect replacement URL: ' + asset.slot_id)
+  assert.ok(!assetsSource.includes(asset.previous_public_url), 'Superseded URL remains registered: ' + asset.slot_id)
+  if (asset.anchor_change) {
+    assert.equal(asset.slot_id, 'SERIES30-S4E6-A02')
+    assert.equal(slot.phase, 'post_choice_text')
+    assert.equal(slot.part_id, asset.anchor_change.part_id)
+    for (const lang of ['ru', 'uz']) assert.equal(slot.after_text[lang], asset.anchor_change.approved_after_text[lang])
+  }
+}
+// Second accepted batch: verify real resolver and both unchanged language anchors.
+const batch2 = queue.visual_replacement_2026_11_30.assets
+assert.equal(batch2.length, 6)
+assert.equal(batch2.filter(a => a.scope === 'series30').length, 5)
+assert.equal(batch2.filter(a => a.scope === 'legacy_tier_a').length, 1)
+assert.equal(new Set(batch2.map(a => a.asset_id)).size, 6)
+const { resolveAuthoredStoryAssetUrl } = transpileExports(
+  'src/data/authoredStoryAssets.ts', {},
+  source => source.replace("import.meta.env.VITE_QISSA_STORY2_RUNTIME_ASSETS_READY === 'true'", 'false'),
+)
+for (const asset of [...revision.assets, ...batch2]) {
+  assert.equal(resolveAuthoredStoryAssetUrl(asset.asset_id), asset.public_url, 'actual resolver: ' + asset.slot_id)
+}
+for (const asset of batch2) {
+  assert.equal(asset.phase, 'story_text')
+  assert.ok(/^[a-f0-9]{64}$/.test(asset.webp_sha256))
+  assert.equal(asset.width, 1672)
+  assert.equal(asset.height, 941)
+  assert.ok(!assetsSource.includes(asset.previous_public_url), 'superseded URL: ' + asset.slot_id)
+  const file = 'src/data/authored/staging/' + asset.story_package
+  const ru = read(file + '.ru.json'), uz = read(file + '.uz.json')
+  for (const language of ['ru', 'uz']) {
+    const input = language === 'ru' ? ru : localize(ru, uz)
+    const applied = withSeries30ApprovedSceneSlots(input)
+    const matches = applied.parts.flatMap(part => part.image_slots.filter(slot => slot.slot_id === asset.slot_id).map(slot => ({part, slot})))
+    assert.equal(matches.length, 1, language + ': ' + asset.slot_id)
+    const {part, slot} = matches[0]
+    assert.equal(slot.asset_id, asset.asset_id)
+    assert.equal(slot.phase, asset.phase)
+    assert.equal(slot.after_text, asset.after_text[language])
+    assert.equal(pars(part.story_text).filter(p => p === slot.after_text).length, 1)
+  }
+}
+console.log('[series30-art] PASS: 6 replacement URLs resolved; 12 unchanged RU/UZ anchors including legacy niche')
+
+// Third accepted batch: assert real URL resolver and source-phase anchors before the virtual reader split.
+const batch3 = queue.visual_replacement_2026_12_01.assets
+assert.equal(batch3.length, 5)
+assert.equal(new Set([...revision.assets, ...batch2, ...batch3].map(a => a.asset_id)).size, 16)
+for (const asset of batch3) {
+  assert.equal(asset.scope, 'series30')
+  assert.equal(resolveAuthoredStoryAssetUrl(asset.asset_id), asset.public_url, 'actual resolver: ' + asset.slot_id)
+  assert.ok(!assetsSource.includes(asset.previous_public_url), 'superseded URL: ' + asset.slot_id)
+  assert.ok(/^[a-f0-9]{64}$/.test(asset.webp_sha256))
+  assert.equal(asset.width, 1672)
+  assert.equal(asset.height, 941)
+  const scene = series30ApprovedScenes.find(s => s.slot_id === asset.slot_id)
+  assert.equal(scene?.asset_id, asset.asset_id)
+  assert.equal(scene?.phase, asset.phase)
+  const file = 'src/data/authored/staging/' + asset.story_package
+  const ru = read(file + '.ru.json'), uz = read(file + '.uz.json')
+  for (const language of ['ru', 'uz']) {
+    const input = language === 'ru' ? ru : localize(ru, uz)
+    const applied = withSeries30ApprovedSceneSlots(input)
+    const matches = applied.parts.flatMap(part => part.image_slots.filter(slot => slot.slot_id === asset.slot_id).map(slot => ({part, slot})))
+    assert.equal(matches.length, 1, language + ': ' + asset.slot_id)
+    const {part, slot} = matches[0]
+    assert.equal(slot.asset_id, asset.asset_id)
+    assert.equal(slot.phase, asset.phase)
+    assert.equal(slot.after_text, asset.after_text[language])
+    assert.equal(pars(part[asset.phase]).filter(p => p === slot.after_text).length, 1)
+  }
+}
+console.log('[series30-art] PASS: 5 new replacement URLs resolved; 10 unchanged RU/UZ anchors')
+
 assert.equal(verifiedAnchors, 96)
 console.log('[series30-art] PASS: 48 hosted, owner-approved assets, 96 unique RU/UZ anchors')
 console.log('[series30-art] Correct reader episodes (S2E1 x2 / S2E2 x2 / S2E3 x3 / S2E4 x4 / S3E3 x2 / S3E4 x1 / S3E5 x2 / S3E6 x1 / S3E7 x1 / S3E9 x2 / S3E10 x2 / S3E11 x2 / S4E1 x2 / S4E2 x5 / S4E3 x1 / S4E4 x4 / S4E5 x2 / S4E6 x2 / S4E8 x3 / S4E9 x2 / S4E10 x3), no prose/choice/ID drift')
