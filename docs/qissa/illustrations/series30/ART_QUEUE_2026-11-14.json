@@ -2489,5 +2489,113 @@
         "height": 941
       }
     ]
+  },
+  "visual_replacement_2026_12_01": {
+    "status": "draft_runtime_replacements_storage_metadata_confirmed_remote_ci_pending",
+    "baseline_head": "49f7f6b51b855958209883ae2abb6d69ae932f29",
+    "owner_acceptance": [
+      "https://github.com/jteshaboev1984-ops/qissa_app/issues/318#issuecomment-7270851379",
+      "https://github.com/jteshaboev1984-ops/qissa_app/issues/318#issuecomment-7271906519",
+      "https://github.com/jteshaboev1984-ops/qissa_app/issues/318#issuecomment-7275278986",
+      "https://github.com/jteshaboev1984-ops/qissa_app/issues/318#issuecomment-7303412034"
+    ],
+    "scope": "Five versioned image URL replacements; no anchor, text, asset/slot/part/choice ID or release changes. Original objects retained.",
+    "assets": [
+      {
+        "candidate_id": "S2E3-A01",
+        "asset_id": "seven_roads_s2e3_farid_gate_arrest_01_APPROVED",
+        "slot_id": "SERIES30-S2E3-A01",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "story_text",
+        "after_text": {
+          "ru": "— Фарид.",
+          "uz": "— Farid."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e3_farid_gate_arrest_01_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E3-A01_owner_accepted_v3.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E3-A01_owner_accepted_v3.webp",
+        "webp_bytes": 447748,
+        "webp_sha256": "e088b9a18eda1b49f1c4ed8a473fcba1136e75cc146a38c29cfbee2ecf0a3d8b",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E3-A03",
+        "asset_id": "seven_roads_s2e3_farid_capital_trial_glance_03_APPROVED",
+        "slot_id": "SERIES30-S2E3-A03",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "post_choice_text",
+        "after_text": {
+          "ru": "Данияр заметил этот взгляд.",
+          "uz": "Daniyar bu qarashni payqadi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e3_farid_capital_trial_glance_03_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E3-A03_owner_accepted_v2.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E3-A03_owner_accepted_v2.webp",
+        "webp_bytes": 287562,
+        "webp_sha256": "5b1273aefe20e68a8934c91609cbb5d314689faf101aa318a99b3ae64644d80b",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E4-A01",
+        "asset_id": "seven_roads_s2e4_missing_kamran_oak_01_APPROVED",
+        "slot_id": "SERIES30-S2E4-A01",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "post_choice_text",
+        "after_text": {
+          "ru": "Камрана среди них не было.",
+          "uz": "Kamran ular orasida yo‘q edi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e4_missing_kamran_oak_01_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E4-A01_owner_accepted_v2.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E4-A01_owner_accepted_v2.webp",
+        "webp_bytes": 397678,
+        "webp_sha256": "c3541ffd9725e57d7c9ff4bbd55762f31a243bfa1cd31491e21b8ad4f028e4a5",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E4-A02",
+        "asset_id": "seven_roads_s2e4_western_road_map_02_APPROVED",
+        "slot_id": "SERIES30-S2E4-A02",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "post_choice_text",
+        "after_text": {
+          "ru": "Потом провёл пальцем по дороге на запад.",
+          "uz": "Keyin barmog‘ini g‘arbga ketadigan yo‘l bo‘ylab yurgizdi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e4_western_road_map_02_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E4-A02_owner_accepted_final.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E4-A02_owner_accepted_final.webp",
+        "webp_bytes": 330348,
+        "webp_sha256": "58e6f846a38ffcc8579d0a023859b200d4f29a81d5eed0832688766ccc9f079e",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "candidate_id": "S2E4-A03",
+        "asset_id": "seven_roads_s2e4_rescued_rider_reports_to_leader_03_APPROVED",
+        "slot_id": "SERIES30-S2E4-A03",
+        "scope": "series30",
+        "story_package": "season2Story1RoyalSilver",
+        "phase": "post_choice_text",
+        "after_text": {
+          "ru": "Только теперь главарь встал.",
+          "uz": "Shundan keyingina boshliq o‘rnidan turdi."
+        },
+        "previous_public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/seven_roads_s2e4_rescued_rider_reports_to_leader_03_APPROVED.webp",
+        "public_url": "https://phwakdpxxyncyslvnqht.supabase.co/storage/v1/object/public/story-images/seven-roads/season2_tier_a_v2/QISSA_S2E4-A03_owner_accepted_v2.webp",
+        "storage_object": "seven-roads/season2_tier_a_v2/QISSA_S2E4-A03_owner_accepted_v2.webp",
+        "webp_bytes": 294338,
+        "webp_sha256": "4f0da311701b4c5f8445dcedafd4c0b93c8aa5e5daeed283af19411fcd4371a8",
+        "width": 1672,
+        "height": 941
+      }
+    ]
   }
 }

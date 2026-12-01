@@ -179,9 +179,12 @@ const legacy = batch2.filter(a => a.scope === 'legacy_tier_a')
 assert.equal(nextSeries30.length, 5)
 assert.equal(legacy.length, 1)
 assert.equal(legacy[0].slot_id, 'S2-ST3-TIERA-NICHE')
-const replacements = new Map([...active, ...nextSeries30].map(a => [a.previous_public_url.slice(base.length), a]))
-assert.equal(replacements.size, 10)
-assert.equal(assets.filter(a => replacements.has(a.name)).length, 10)
+const batch3 = queue.visual_replacement_2026_12_01.assets
+assert.equal(batch3.length, 5)
+assert.equal(batch3.filter(a => a.scope === 'series30').length, 5)
+const replacements = new Map([...active, ...nextSeries30, ...batch3].map(a => [a.previous_public_url.slice(base.length), a]))
+assert.equal(replacements.size, 15)
+assert.equal(assets.filter(a => replacements.has(a.name)).length, 15)
 const runtimeAssets = assets.map(a => {
   const replacement = replacements.get(a.name)
   return replacement ? { name: replacement.public_url.slice(base.length), size: replacement.webp_bytes, sha256: replacement.webp_sha256 } : a
@@ -209,4 +212,4 @@ for (const asset of verifiedAssets) {
   assert.equal(sha256, asset.sha256, `Remote WebP differs from approved master derivative: ${asset.name}`)
   console.log(`[series30-art-remote] OK ${asset.name} (${bytes.length} bytes, SHA256=${sha256})`)
 }
-console.log('[series30-art-remote] PASS 48/48 series30 runtime assets (10 updated) + 1 legacy niche: remote GET, MIME, signature, byte lengths and SHA256')
+console.log('[series30-art-remote] PASS 48/48 series30 runtime assets (15 updated) + 1 legacy niche: remote GET, MIME, signature, byte lengths and SHA256')
