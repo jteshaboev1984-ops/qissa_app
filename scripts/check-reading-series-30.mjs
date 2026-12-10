@@ -66,18 +66,71 @@ function localizedPackage(root, language) {
     }
   }) }
 }
+// Execute the actual runtime adapter instead of mirroring a stale overlay.
+const chronologyCode = ts.transpileModule(fs.readFileSync('src/data/fourSeasonChronology.ts', 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  reportDiagnostics: true,
+})
+assert.equal(chronologyCode.diagnostics?.length ?? 0, 0)
+const chronologyExports = {}
+vm.runInNewContext(chronologyCode.outputText, { exports: chronologyExports, console }, { filename: 'fourSeasonChronology.js' })
+const { applyFourSeasonChronology } = chronologyExports
+const oneDayEdits = {
+  "ru": [
+    [
+      "После нескольких дней между Сарваном и Арасом город наконец снова был совсем рядом.",
+      "После долгого дня в пути город наконец снова был совсем рядом."
+    ],
+    [
+      "Булут свернул туда так уверенно, будто последние несколько дней просто были очень длинной прогулкой.",
+      "Булут свернул туда так уверенно, будто дорога из Сарвана в Арас и обратно была одной длинной прогулкой."
+    ],
+    [
+      "К концу ужина Самира впервые за несколько дней действительно почувствовала, что вернулась домой.",
+      "К концу ужина Самира наконец почувствовала, что вернулась домой."
+    ]
+  ],
+  "uz": [
+    [
+      "Sarvan bilan Aras orasida bir necha kun yo‘lda yurgach, shahar nihoyat yana juda yaqin edi.",
+      "Uzoq yo‘ldan so‘ng shahar nihoyat yana juda yaqin edi."
+    ],
+    [
+      "Bulut oxirgi bir necha kun shunchaki juda uzun sayr bo‘lgandek ishonch bilan o‘sha tomonga burildi.",
+      "Bulut o‘sha tomonga shunday ishonch bilan burildiki, go‘yo Arasga borib qaytish uning uchun oddiygina uzoq sayr edi."
+    ],
+    [
+      "Kechki ovqat oxiriga kelib Samira bir necha kundan beri ilk bor rostdan ham uyiga qaytganini his qildi.",
+      "Kechki ovqat oxiriga kelib Samira nihoyat uyiga qaytganini his qildi."
+    ]
+  ]
+}
 function chronologicalPackage(story) {
-  if (story.story_id !== 'seven_roads_dve_bashni') return story
-  const old = story.language === 'ru'
-    ? 'К вечеру дорога поднялась на последний невысокий холм.'
-    : 'Kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi.'
-  const updated = story.language === 'ru'
-    ? 'На третий день после отъезда из Араса дорога к вечеру поднялась на последний невысокий холм.'
-    : 'Arasdan jo‘nab ketganlarining uchinchi kuni, kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi.'
-  assert.equal(story.parts[0].story_text.split(old).length, 2, 'chronology replacement must match once')
-  return {
-    ...story, parts: [{ ...story.parts[0], story_text: story.parts[0].story_text.replace(old, updated) }, ...story.parts.slice(1)],
+  const snapshot = JSON.stringify(story)
+  const result = applyFourSeasonChronology(story)
+  assert.equal(JSON.stringify(story), snapshot, 'chronology mutated locked source')
+  if (story.story_id !== 'seven_roads_dve_bashni') {
+    assert.equal(result, story, 'unrelated story must remain untouched')
+    return result
   }
+  const expected = JSON.parse(snapshot)
+  const first = expected.parts[0]
+  const opening = story.language === 'ru' ? 'К вечеру дорога поднялась на последний невысокий холм.' : 'Kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi.'
+  assert.ok(first.story_text.includes(opening), 'locked opening must remain unchanged')
+  for (const [from, to] of oneDayEdits[story.language]) {
+    assert.equal(first.story_text.split(from).length, 2)
+    first.story_text = first.story_text.replace(from, to)
+  }
+  assert.equal(JSON.stringify(result), JSON.stringify(expected), 'only the three approved paragraphs may change')
+  const [from] = oneDayEdits[story.language][0]
+  for (const badText of [story.parts[0].story_text.replace(from, ''), story.parts[0].story_text + '\n\n' + from]) {
+    assert.throws(() => applyFourSeasonChronology({ ...story, parts: [{ ...story.parts[0], story_text: badText }, ...story.parts.slice(1)] }), /anchor mismatch/)
+  }
+  const blocked = { ...story, parts: [{ ...story.parts[0], conditional_segments: [
+    ...(story.parts[0].conditional_segments ?? []), { phase: 'story_text', after_text: from },
+  ] }, ...story.parts.slice(1)] }
+  assert.throws(() => applyFourSeasonChronology(blocked), /conditional anchor/)
+  return result
 }
 function rendered(story, choiceIds) {
   const text = [], images = []

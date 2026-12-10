@@ -1,0 +1,68 @@
+{
+  "status": "owner-approved-route-duration; review-only draft; not released; native Uzbek review pending",
+  "decision_date": "2026-12-10",
+  "decision": "Aras ↔ Sarvan: one full normal riding day each way. Preserve routes and working distances; no new geography.",
+  "source_main": "b0714cfd305b9020ffa4cbf9835c4e8f1f717eb7",
+  "source_blobs": {
+    "ru": "e889df65f5d5f877aedf7b71d7bb1cc487a0f3e3",
+    "uz": "e20325c91dae8cc88e45265069313785017b7e49"
+  },
+  "story_id": "seven_roads_dve_bashni",
+  "part_id": "story3_part_1_old_yard_niche",
+  "opening_overlay_removed": {
+    "ru": {
+      "from": "На третий день после отъезда из Араса дорога к вечеру поднялась на последний невысокий холм.",
+      "to": "К вечеру дорога поднялась на последний невысокий холм."
+    },
+    "uz": {
+      "from": "Arasdan jo‘nab ketganlarining uchinchi kuni, kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi.",
+      "to": "Kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi."
+    }
+  },
+  "paragraph_deltas": {
+    "ru": [
+      {
+        "from": "После нескольких дней между Сарваном и Арасом город наконец снова был совсем рядом.",
+        "to": "После долгого дня в пути город наконец снова был совсем рядом."
+      },
+      {
+        "from": "Булут свернул туда так уверенно, будто последние несколько дней просто были очень длинной прогулкой.",
+        "to": "Булут свернул туда так уверенно, будто дорога из Сарвана в Арас и обратно была одной длинной прогулкой."
+      },
+      {
+        "from": "К концу ужина Самира впервые за несколько дней действительно почувствовала, что вернулась домой.",
+        "to": "К концу ужина Самира наконец почувствовала, что вернулась домой."
+      }
+    ],
+    "uz": [
+      {
+        "from": "Sarvan bilan Aras orasida bir necha kun yo‘lda yurgach, shahar nihoyat yana juda yaqin edi.",
+        "to": "Uzoq yo‘ldan so‘ng shahar nihoyat yana juda yaqin edi."
+      },
+      {
+        "from": "Bulut oxirgi bir necha kun shunchaki juda uzun sayr bo‘lgandek ishonch bilan o‘sha tomonga burildi.",
+        "to": "Bulut o‘sha tomonga shunday ishonch bilan burildiki, go‘yo Arasga borib qaytish uning uchun oddiygina uzoq sayr edi."
+      },
+      {
+        "from": "Kechki ovqat oxiriga kelib Samira bir necha kundan beri ilk bor rostdan ham uyiga qaytganini his qildi.",
+        "to": "Kechki ovqat oxiriga kelib Samira nihoyat uyiga qaytganini his qildi."
+      }
+    ]
+  },
+  "calendar": [
+    "D0 first Sarvan check",
+    "D1 Sarvan→Aras",
+    "D2 Aras→Sarvan; caravan leaves Aras",
+    "D3 old yard revisit",
+    "D4 Sarvan→Aras; inferred caravan arrival in Ordan",
+    "D5 briefing/permission",
+    "D6 Aras→Ordan"
+  ],
+  "unchanged": [
+    "source JSON and locks",
+    "IDs, choices, external memory and conditional text",
+    "three days since old-yard visit (calendar days)",
+    "assets, audio, progress"
+  ],
+  "release_gate": "No merge or publication; reconcile stale product/seven-roads and audio source hashes first; native UZ and exact-SHA CI remain separate."
+}
