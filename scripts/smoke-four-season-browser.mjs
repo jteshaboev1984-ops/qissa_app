@@ -524,7 +524,7 @@ try {
   await assertSeason3StoryAccess([true, true], 'Caravan completion unlocks Two Towers')
   await assertViewportMatrix('two-series Caravan overview')
   await clickButtonContaining('Две башни')
-  await waitFor(bodyHas('На третий день после отъезда из Араса'),
+  await waitFor(bodyHas('После долгого дня в пути город наконец снова был совсем рядом.'),
     'Russian Two Towers in Season 3')
   const inheritedProgress = await evaluate(
     'localStorage.getItem(' + JSON.stringify(progressKey(episode3)) + ')',
@@ -537,7 +537,7 @@ try {
   await clickButtonContaining('Kutubxona')
   await clickButtonContaining('Sharqiy karvon siri')
   await clickButtonContaining('Ikki minora')
-  await waitFor(bodyHas('Arasdan jo‘nab ketganlarining uchinchi kuni'),
+  await waitFor(bodyHas('Uzoq yo‘ldan so‘ng shahar nihoyat yana juda yaqin edi.'),
     'Uzbek Two Towers in Season 3')
   const inheritedChoiceAfterLocale = await evaluate(
     '(() => { const raw = localStorage.getItem(' +

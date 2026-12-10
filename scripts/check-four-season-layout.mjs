@@ -71,32 +71,53 @@ assert(story2.parts[0].story_text.startsWith('Через несколько не
   'Eastern Caravan original opening must remain several weeks after the Festival')
 assert(!chronoSource.includes('seven_roads_korolevskoe_serebro:'),
   'Royal Silver must not receive an artificial post-Caravan temporal overlay')
-const edits = [
-  {
-    package: staged[1],
-    baseRu: 'К вечеру дорога поднялась на последний невысокий холм.',
-    baseUz: 'Kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi.',
-    newRu: 'На третий день после отъезда из Араса',
-    newUz: 'Arasdan jo‘nab ketganlarining uchinchi kuni',
-  },
-]
-for (const edit of edits) {
-  for (const [lang, oldText, newText] of [
-    ['ru', edit.baseRu, edit.newRu],
-    ['uz', edit.baseUz, edit.newUz],
-  ]) {
-    const part = edit.package[lang].parts[0]
-    assert(part.story_text.split(oldText).length === 2, edit.package.name + ': original ' + lang + ' timing anchor must remain unique')
-    assert(chronoSource.includes(oldText) && chronoSource.includes(newText), edit.package.name + ': ' + lang + ' chronology overlay missing')
-    if (lang === 'ru') {
-      assert(!part.image_slots.some((slot) => slot.after_text === oldText), edit.package.name + ': time edit touches an image anchor')
-    } else {
-      assert(!Object.values(part.image_anchor_texts ?? {}).includes(oldText), edit.package.name + ': time edit touches a translated image anchor')
-    }
+// Owner approved the one-day journey; preserve historical source files.
+const oneDayEdits = {
+  "ru": [
+    [
+      "После нескольких дней между Сарваном и Арасом город наконец снова был совсем рядом.",
+      "После долгого дня в пути город наконец снова был совсем рядом."
+    ],
+    [
+      "Булут свернул туда так уверенно, будто последние несколько дней просто были очень длинной прогулкой.",
+      "Булут свернул туда так уверенно, будто дорога из Сарвана в Арас и обратно была одной длинной прогулкой."
+    ],
+    [
+      "К концу ужина Самира впервые за несколько дней действительно почувствовала, что вернулась домой.",
+      "К концу ужина Самира наконец почувствовала, что вернулась домой."
+    ]
+  ],
+  "uz": [
+    [
+      "Sarvan bilan Aras orasida bir necha kun yo‘lda yurgach, shahar nihoyat yana juda yaqin edi.",
+      "Uzoq yo‘ldan so‘ng shahar nihoyat yana juda yaqin edi."
+    ],
+    [
+      "Bulut oxirgi bir necha kun shunchaki juda uzun sayr bo‘lgandek ishonch bilan o‘sha tomonga burildi.",
+      "Bulut o‘sha tomonga shunday ishonch bilan burildiki, go‘yo Arasga borib qaytish uning uchun oddiygina uzoq sayr edi."
+    ],
+    [
+      "Kechki ovqat oxiriga kelib Samira bir necha kundan beri ilk bor rostdan ham uyiga qaytganini his qildi.",
+      "Kechki ovqat oxiriga kelib Samira nihoyat uyiga qaytganini his qildi."
+    ]
+  ]
+}
+for (const lang of ['ru', 'uz']) {
+  const part = staged[1][lang].parts[0]
+  const opening = lang === 'ru' ? 'К вечеру дорога поднялась на последний невысокий холм.' : 'Kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi.'
+  assert(part.story_text.split(opening).length === 2, 'original Two Towers opening must remain unique')
+  assert(!chronoSource.includes(lang === 'ru' ? 'На третий день после отъезда из Араса дорога к вечеру поднялась на последний невысокий холм.' : 'Arasdan jo‘nab ketganlarining uchinchi kuni, kechga yaqin yo‘l oxirgi past tepalikka ko‘tarildi.'),
+    'obsolete three-day overlay must not remain in runtime')
+  for (const [from, to] of oneDayEdits[lang]) {
+    assert(part.story_text.split('\n\n').filter(p => p === from).length === 1, 'locked chronology paragraph missing: ' + lang)
+    assert(chronoSource.includes(from) && chronoSource.includes(to), 'owner-approved runtime delta missing: ' + lang)
+    const anchors = lang === 'ru'
+      ? [...part.image_slots.map(slot => slot.after_text), ...(part.conditional_segments ?? []).map(segment => segment.after_text)]
+      : [...Object.values(part.image_anchor_texts ?? {}), ...Object.values(part.conditional_segment_texts ?? {}).map(segment => segment.after_text)]
+    assert(!anchors.includes(from), 'chronology delta touches an anchor: ' + lang)
   }
 }
-assert(chronoSource.includes('parts: [{ ...first') &&
-  chronoSource.includes('story_text: first.story_text.replace(patch.from, patch.to)'),
+assert(chronoSource.includes('parts: [{ ...first') && chronoSource.includes("story_text: paragraphs.join("),
   'time edits must apply as runtime overlays and not rewrite historical packages')
 assert(staged[1].ru.external_choice_context?.[0]?.source_story_id === story2.story_id,
   'Season 3 Two Towers must still inherit Caravan Sarvan investigation decision')
